@@ -1,7 +1,11 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 const Count = () => {
   const [count, setCount] = useState(0)
+  useEffect(() => {
+    console.log('Count changed:', count)
+
+  }, [count])
 
   return (
     <div className="counter-panel">

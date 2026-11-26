@@ -16,6 +16,45 @@
   margin-bottom: 12px;
 }
 
+.users-section {
+  box-sizing: border-box;
+  width: min(100%, 1000px);
+  margin: 24px auto;
+  padding: 0 24px;
+}
+
+.users-table-wrap {
+  overflow-x: auto;
+  margin: 20px 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.users-table {
+  width: 100%;
+  min-width: 420px;
+  border-collapse: collapse;
+  background: var(--bg);
+  text-align: left;
+}
+
+.users-table th,
+.users-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+.users-table th {
+  color: var(--text-h);
+  background: var(--code-bg);
+  font-weight: 600;
+}
+
+.users-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
 .button {
   min-width: 150px;
   padding: 10px 18px;
