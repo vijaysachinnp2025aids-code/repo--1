@@ -11,7 +11,6 @@ const App = () => {
       <div>App</div>
       <h1>this is my name {name}</h1>
       <Students name={name} age={20} />
-     
       <div className="button-stack">
         <button className="button button--delete" type="button">Delete</button>
         <button className="button button--outline" type="button">Outline</button>
