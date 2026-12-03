@@ -37,73 +37,68 @@ function Home() {
     return () => controller.abort()
   }, [])
 
-  const featuredProduct = products[0]
-
   return (
-    <main className="storefront home-page">
-      <section className="home-hero" id="story">
-        <div className="home-hero__copy">
-          <span className="eyebrow"><span className="eyebrow__line" /> MADE FOR YOUR MOMENTS</span>
-          <h1>Find your<br />own frequency.</h1>
-          <p>Considered audio for the everyday. Thoughtfully designed to sound, feel, and live a little better.</p>
-          <a className="home-hero__link" href="#products">Discover the collection <span aria-hidden="true">↓</span></a>
-        </div>
-        {featuredProduct && (
-          <Link className="home-feature" to={`/products/${featuredProduct.id}`}>
-            <img src={featuredProduct.images[0]} alt={featuredProduct.name} />
-            <div className="home-feature__label">
-              <span>THE STUDIO COLLECTION</span>
-              <span aria-hidden="true">↗</span>
-            </div>
-          </Link>
-        )}
-        {!featuredProduct && !loading && !error && (
-          <div className="home-hero__placeholder" aria-hidden="true">f.</div>
-        )}
-      </section>
+    <main className="storefront shop-page">
+      <section id="products" className="shop-collection">
+        <p className="shop-collection__eyebrow">Our Collection</p>
+        <h1>Shop products</h1>
+        <p className="shop-collection__intro">Browse the latest picks from our store.</p>
 
-      <section id="products" className="collection">
-        <div className="collection__heading">
-          <div>
-            <span className="eyebrow"><span className="eyebrow__line" /> THE COLLECTION</span>
-            <h2>Sound, thoughtfully made.</h2>
-          </div>
-          <span className="collection__count">{loading ? '…' : `${products.length} ${products.length === 1 ? 'piece' : 'pieces'}`}</span>
-        </div>
-
-        {loading && <p className="collection__message" aria-live="polite">Finding your next favorite…</p>}
+        {loading && <p className="collection__message" aria-live="polite">Loading products…</p>}
         {error && <p className="collection__message collection__message--error" role="alert">{error}</p>}
         {!loading && !error && products.length === 0 && (
-          <p className="collection__message">There are no products available right now. Check back soon.</p>
+          <p className="collection__message">No products are available right now.</p>
         )}
         {!loading && !error && products.length > 0 && (
-          <div className="product-grid">
+          <div className="shop-grid">
             {products.map((product) => (
-              <Link className="product-card" key={product.id} to={`/products/${product.id}`}>
-                <div className="product-card__image">
-                  <img src={product.images[0]} alt={product.name} />
-                  <span className="product-card__badge">Bestseller</span>
-                  <span className="product-card__arrow" aria-hidden="true">↗</span>
-                </div>
-                <div className="product-card__info">
-                  <div>
-                    <span className="product-card__category">{product.category}</span>
-                    <h3>{product.name}</h3>
-                    <span className="product-card__rating">★ {product.rating} <span>({product.reviewCount} reviews)</span></span>
+              <article className="shop-card" key={product.id}>
+                <Link
+                  className="shop-card__image"
+                  to={`/products/${product.id}`}
+                  aria-label={`View ${product.name}`}
+                >
+                  <img src={product.images[0]} alt={product.name} loading="lazy" />
+                </Link>
+                <div className="shop-card__body">
+                  <p className="shop-card__category">{product.category}</p>
+                  <h2>{product.name}</h2>
+                  <p className="shop-card__description">{product.description}</p>
+                  <div className="shop-card__bottom">
+                    <span className="shop-card__price">{formatPrice(product.price)}</span>
+                    <span className="shop-card__rating">★ {product.rating} <span>({product.reviewCount})</span></span>
                   </div>
-                  <strong>{formatPrice(product.price)}</strong>
+                  <Link className="shop-card__button" to={`/products/${product.id}`}>
+                    View product details
+                  </Link>
                 </div>
-                <span className="product-card__details">View product details <span aria-hidden="true">→</span></span>
-              </Link>
+              </article>
             ))}
           </div>
         )}
       </section>
 
-      <footer className="home-footer">
-        <span>forma<span className="brand__dot">.</span></span>
-        <span>Good sound. Good things.</span>
-        <span>© 2025 Forma Audio</span>
+      <section className="shop-info" aria-label="About our store">
+        <div id="about">
+          <span className="shop-info__eyebrow">About</span>
+          <h2>Everyday essentials, picked with care.</h2>
+          <p>Explore practical, well-made pieces for your everyday life.</p>
+        </div>
+        <div id="services">
+          <span className="shop-info__eyebrow">Services</span>
+          <h2>Here to make shopping easy.</h2>
+          <p>Questions about an order? Get in touch at <a href="mailto:hello@mystore.com">hello@mystore.com</a>.</p>
+        </div>
+        <div id="register">
+          <span className="shop-info__eyebrow">Register</span>
+          <h2>Stay in the loop.</h2>
+          <p>New arrivals and store updates, all in one place.</p>
+        </div>
+      </section>
+
+      <footer className="shop-footer">
+        <span>My Store</span>
+        <span>© 2025 My Store</span>
       </footer>
     </main>
   )

@@ -64,7 +64,7 @@ function ProductDetail() {
           throw new Error(result.error || 'Unable to load this product.')
         }
         setProduct(result.data)
-        setSelectedColor(result.data.colors[0]?.name ?? '')
+        setSelectedColor(result.data.colors[0]?.name ?? 'Standard')
       } catch (requestError) {
         if (!controller.signal.aborted) {
           setError(requestError instanceof Error ? requestError.message : 'Unable to load this product.')
@@ -126,7 +126,7 @@ function ProductDetail() {
   return (
       <main id="product" className="storefront">
         <div className="breadcrumbs">
-          <Link to="/#products">Shop</Link><Icon name="chevron" size={13} /><a href="#product">Audio</a>
+          <Link to="/#products">Shop</Link><Icon name="chevron" size={13} /><a href="#product">{product.category}</a>
           <Icon name="chevron" size={13} /><span>{product.name}</span>
         </div>
 
@@ -170,26 +170,28 @@ function ProductDetail() {
               <span>or 4 interest-free payments of {formatPrice(product.price / 4)} with <b>afterpay</b></span>
             </div>
 
-            <div className="option-block">
-              <div className="option-heading">
-                <span>Color</span>
-                <span className="option-heading__selected">{selectedColor}</span>
+            {product.colors.length > 0 && (
+              <div className="option-block">
+                <div className="option-heading">
+                  <span>Color</span>
+                  <span className="option-heading__selected">{selectedColor}</span>
+                </div>
+                <div className="color-options">
+                  {product.colors.map((color) => (
+                    <button
+                      className={`color-swatch${selectedColor === color.name ? ' color-swatch--selected' : ''}`}
+                      key={color.name}
+                      type="button"
+                      aria-label={`Select ${color.name}`}
+                      aria-pressed={selectedColor === color.name}
+                      onClick={() => setSelectedColor(color.name)}
+                    >
+                      <span style={{ '--swatch-color': color.hex }} />
+                    </button>
+                  ))}
+                </div>
               </div>
-              <div className="color-options">
-                {product.colors.map((color) => (
-                  <button
-                    className={`color-swatch${selectedColor === color.name ? ' color-swatch--selected' : ''}`}
-                    key={color.name}
-                    type="button"
-                    aria-label={`Select ${color.name}`}
-                    aria-pressed={selectedColor === color.name}
-                    onClick={() => setSelectedColor(color.name)}
-                  >
-                    <span style={{ '--swatch-color': color.hex }} />
-                  </button>
-                ))}
-              </div>
-            </div>
+            )}
 
             <div className="option-block option-block--quantity">
               <div className="option-heading"><span>Quantity</span><span className="stock-note">In stock · ready to ship</span></div>
@@ -245,7 +247,7 @@ function ProductDetail() {
           </div>
         </section>
 
-        <section id="details" className="details-strip" aria-label="Product highlights">
+        {product.features.length > 0 && <section id="details" className="details-strip" aria-label="Product highlights">
           <div className="details-strip__intro">
             <span className="eyebrow"><span className="eyebrow__line" /> THE DETAILS</span>
             <h2>Every note,<br />exactly as it was meant.</h2>
@@ -256,7 +258,7 @@ function ProductDetail() {
               <p>{feature}</p>
             </div>
           ))}
-        </section>
+        </section>}
 
         <footer className="site-footer">
           <Link className="brand" to="/"><span className="brand__mark">f.</span><span>forma<span className="brand__dot">.</span></span></Link>
