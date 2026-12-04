@@ -12,6 +12,7 @@ app.use(express.json())
 app.use('/tasks', require('./routes/taskRoutes'))
 app.use('/api/products', require('./routes/productRoutes'))
 app.use('/api/purchases', require('./routes/purchaseRoutes'))
+app.use('/api/ai', require('./routes/aiRoutes'))
 
 app.get('/api', (_request, response) => {
   response.send('Get api working')

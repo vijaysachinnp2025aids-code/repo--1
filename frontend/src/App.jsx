@@ -1,6 +1,7 @@
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
 import Home from '../pages/Home.jsx'
 import ProductDetail from '../pages/task.jsx'
+import AiAssistant from './components/AiAssistant.jsx'
 import SiteHeader from './components/SiteHeader.jsx'
 import './App.css'
 
@@ -22,6 +23,7 @@ function App() {
         <Route path="/products/:productId" element={<ProductDetail />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
+      <AiAssistant />
     </BrowserRouter>
   )
 }
