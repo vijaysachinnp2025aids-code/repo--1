@@ -1,4 +1,5 @@
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
+import Chat from '../SocketDemo.jsx'
 import Home from '../pages/Home.jsx'
 import ProductDetail from '../pages/task.jsx'
 import AiAssistant from './components/AiAssistant.jsx'
@@ -21,6 +22,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/products/:productId" element={<ProductDetail />} />
+        <Route path="/chat" element={<Chat />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <AiAssistant />

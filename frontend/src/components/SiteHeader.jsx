@@ -11,6 +11,7 @@ function SiteHeader() {
           <Link to="/#about">About</Link>
           <Link to="/#services">Services</Link>
           <Link to="/#register">Register</Link>
+          <Link to="/chat">Chat</Link>
         </nav>
       </div>
     </header>
