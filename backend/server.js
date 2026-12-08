@@ -1,34 +1,12 @@
 require('dotenv').config({ path: require('path').join(__dirname, '.env') })
 
-const express = require('express')
 const http = require('node:http')
 const mongoose = require('mongoose')
 const { Server } = require('socket.io')
+const app = require('./app')
 const connectDB = require('./config/db')
 
 mongoose.set('bufferCommands', false)
-
-const app = express()
-
-app.use(express.json())
-app.use('/tasks', require('./routes/taskRoutes'))
-app.use('/api/products', require('./routes/productRoutes'))
-app.use('/api/purchases', require('./routes/purchaseRoutes'))
-app.use('/api/ai', require('./routes/aiRoutes'))
-
-app.get('/api', (_request, response) => {
-  response.send('Get api working')
-})
-
-app.get('/health', async (_request, response) => {
-  try {
-    await mongoose.connection.db.admin().ping()
-    response.json({ status: 'ok', database: 'connected' })
-  } catch (error) {
-    console.error('MongoDB health check failed:', error.message)
-    response.status(503).json({ status: 'error', database: 'disconnected' })
-  }
-})
 
 const server = http.createServer(app)
 const io = new Server(server, {
@@ -60,7 +38,6 @@ io.on('connection', (socket) => {
     if (socket.data.messageWindow.count >= 30) {
       return reply({ success: false, message: 'You are sending messages too quickly. Please wait a moment.' })
     }
-
     if (!mongoose.isValidObjectId(receiverId)) {
       return reply({ success: false, message: 'Enter a valid receiver user ID.' })
     }
@@ -96,4 +73,8 @@ function startServer() {
   })
 }
 
-startServer()
+if (require.main === module) {
+  startServer()
+}
+
+module.exports = { app, server, io, startServer }
