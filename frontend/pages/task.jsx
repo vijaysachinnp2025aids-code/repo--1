@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { apiUrl } from '../src/api.js'
+import { getProductById } from '../src/products.js'
 
 function formatPrice(amount) {
   return new Intl.NumberFormat('en-US', {
@@ -57,15 +58,9 @@ function ProductDetail() {
 
     async function loadProduct() {
       try {
-        const response = await fetch(apiUrl(`/api/products/${productId}`), {
-          signal: controller.signal,
-        })
-        const result = await response.json()
-        if (!response.ok) {
-          throw new Error(result.error || 'Unable to load this product.')
-        }
-        setProduct(result.data)
-        setSelectedColor(result.data.colors[0]?.name ?? 'Standard')
+        const loadedProduct = await getProductById(productId, controller.signal)
+        setProduct(loadedProduct)
+        setSelectedColor(loadedProduct?.colors[0]?.name ?? 'Standard')
       } catch (requestError) {
         if (!controller.signal.aborted) {
           setError(requestError instanceof Error ? requestError.message : 'Unable to load this product.')

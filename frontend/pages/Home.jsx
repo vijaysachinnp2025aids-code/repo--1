@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { apiUrl } from '../src/api.js'
+import { getProducts } from '../src/products.js'
 
 function formatPrice(amount) {
   return new Intl.NumberFormat('en-US', {
@@ -19,16 +19,7 @@ function Home() {
 
     async function loadProducts() {
       try {
-        const response = await fetch(apiUrl('/api/products'), { signal: controller.signal })
-        const contentType = response.headers.get('content-type') || ''
-        if (!contentType.includes('application/json')) {
-          throw new Error('The products API returned a non-JSON response. Check that the backend is running and the /api proxy points to it.')
-        }
-        const result = await response.json()
-        if (!response.ok) {
-          throw new Error(result.error || 'Unable to load products.')
-        }
-        setProducts(result.data)
+        setProducts(await getProducts(controller.signal))
       } catch (requestError) {
         if (!controller.signal.aborted) {
           setError(requestError instanceof Error ? requestError.message : 'Unable to load products.')
