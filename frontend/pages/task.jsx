@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { apiUrl } from '../src/api.js'
 
 function formatPrice(amount) {
   return new Intl.NumberFormat('en-US', {
@@ -56,7 +57,7 @@ function ProductDetail() {
 
     async function loadProduct() {
       try {
-        const response = await fetch(`/api/products/${productId}`, {
+        const response = await fetch(apiUrl(`/api/products/${productId}`), {
           signal: controller.signal,
         })
         const result = await response.json()
@@ -87,7 +88,7 @@ function ProductDetail() {
     setError('')
     setSubmitting(true)
     try {
-      const response = await fetch('/api/purchases', {
+      const response = await fetch(apiUrl('/api/purchases'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

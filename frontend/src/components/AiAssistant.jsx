@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { apiUrl } from '../api.js'
 
 const SUGGESTIONS = [
   'Help me choose a backpack',
@@ -29,7 +30,7 @@ function AiAssistant() {
     setLoading(true)
 
     try {
-      const response = await fetch('/api/ai/chat', {
+      const response = await fetch(apiUrl('/api/ai/chat'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messages: nextMessages }),

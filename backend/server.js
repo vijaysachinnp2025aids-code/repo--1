@@ -5,12 +5,14 @@ const mongoose = require('mongoose')
 const { Server } = require('socket.io')
 const app = require('./app')
 const connectDB = require('./config/db')
+const corsOrigin = require('./config/cors')
 
 mongoose.set('bufferCommands', false)
 
 const server = http.createServer(app)
 const io = new Server(server, {
   maxHttpBufferSize: 1e6,
+  cors: { origin: corsOrigin },
 })
 
 io.use((socket, next) => {

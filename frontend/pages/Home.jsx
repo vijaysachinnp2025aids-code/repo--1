@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { apiUrl } from '../src/api.js'
 
 function formatPrice(amount) {
   return new Intl.NumberFormat('en-US', {
@@ -18,7 +19,7 @@ function Home() {
 
     async function loadProducts() {
       try {
-        const response = await fetch('/api/products', { signal: controller.signal })
+        const response = await fetch(apiUrl('/api/products'), { signal: controller.signal })
         const contentType = response.headers.get('content-type') || ''
         if (!contentType.includes('application/json')) {
           throw new Error('The products API returned a non-JSON response. Check that the backend is running and the /api proxy points to it.')

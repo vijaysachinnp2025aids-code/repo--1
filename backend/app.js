@@ -1,7 +1,11 @@
 const express = require('express')
+const cors = require('cors')
 const mongoose = require('mongoose')
+const corsOrigin = require('./config/cors')
 
 const app = express()
+
+app.use(cors({ origin: corsOrigin }))
 
 const students = [
   { id: 1, name: 'test_user1', dept: 'AIDS' },
