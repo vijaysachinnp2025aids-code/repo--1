@@ -53,7 +53,7 @@ function mapProduct(product) {
 }
 
 async function getProducts() {
-  const products = await requestJson(`${API_URL}?limit=3`)
+  const products = await requestJson(API_URL)
   if (!Array.isArray(products)) {
     throw new Error('Fake Store API did not return a product list')
   }
